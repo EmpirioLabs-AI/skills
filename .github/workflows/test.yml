@@ -23,3 +23,24 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Offline unit tests (includes the shared-client and well-known index drift checks)
         run: python -m unittest discover -s tests
+
+  clawhub-cli:
+    # The ClawHub CLI the clawhub workflow publishes with, installed from
+    # clawhub-cli/package-lock.json the same way, so an update to it is tested
+    # before it merges.
+    name: Install and start the ClawHub CLI
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - name: Install the ClawHub CLI from its lockfile
+        run: |
+          mkdir -p "$RUNNER_TEMP/clawhub"
+          cp clawhub-cli/package.json clawhub-cli/package-lock.json "$RUNNER_TEMP/clawhub/"
+          npm ci --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/clawhub"
+          "$RUNNER_TEMP/clawhub/node_modules/.bin/clawhub" --help

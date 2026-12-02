@@ -1,12 +1,13 @@
 {
   "name": "empiriolabs-skills-clawhub",
   "private": true,
-  "description": "The ClawHub CLI that .github/workflows/clawhub.yml publishes with, installed from package-lock.json with npm ci --ignore-scripts. Kept outside .github/ so Dependabot can open pull requests for it.",
+  "description": "The ClawHub CLI that .github/workflows/clawhub.yml publishes with, installed from package-lock.json with npm ci --ignore-scripts. Kept outside .github/ so Dependabot can open pull requests for it. tar is overridden to 8, the release with its security fixes; that breaks only `clawhub package validate` (@openclaw/plugin-inspector 0.4.6 extracts with tar 7's sync option), which this repository never runs.",
   "license": "MIT",
   "dependencies": {
     "clawhub": "0.27.0"
   },
   "overrides": {
-    "undici": "7.30.2"
+    "undici": "7.30.2",
+    "tar": "^8.0.5"
   }
 }

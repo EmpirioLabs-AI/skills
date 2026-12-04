@@ -4,7 +4,7 @@
 
 # EmpirioLabs AI agent skills
 
-Agent skills for [EmpirioLabs AI](https://empiriolabs.ai). They let an AI agent ask text models for answers and second opinions, generate and edit images, make videos, build 3D models, compose music and sound effects, turn text into speech, transcribe audio and video, read documents as Markdown, search the web, and choose the right model and price from the live catalog. Each skill is a folder with a `SKILL.md` and a small Python script that uses only the standard library, so the same files work in OpenClaw, Hermes Agent, Claude Code, Codex, Cursor, and any client that supports [Agent Skills](https://agentskills.io).
+Agent skills for [EmpirioLabs AI](https://empiriolabs.ai). They let an AI agent ask text models for answers and second opinions, generate and edit images, make videos, build 3D models, compose music and sound effects, turn text into speech, transcribe audio and video, read documents as Markdown, search the web, and choose the right model and price from the live catalog. Each skill is a folder with a `SKILL.md` and a small Python script that uses only the standard library, so the same files work in OpenClaw, Hermes Agent, Claude Code, Codex, Grok Build, and any client that supports [Agent Skills](https://agentskills.io).
 
 EmpirioLabs AI is a specialized AI inference and integration provider. It self-hosts open-source models on GPU infrastructure it manages, runs optimized endpoints for proprietary models, and offers on-demand GPU Cloud instances and hosted AI agents. The model catalog spans text, image, video, audio, transcription, embedding, reranking, research, and 3D models.
 
@@ -44,7 +44,7 @@ Requests are billed to your EmpirioLabs AI account at each model's listed price 
 
 ### Any agent, with the skills CLI
 
-The [skills CLI](https://skills.sh) installs into Claude Code, Codex, Cursor, OpenClaw, Hermes Agent, and dozens of other agents:
+The [skills CLI](https://skills.sh) installs into Claude Code, Codex, Grok Build, OpenClaw, Hermes Agent, and dozens of other agents:
 
 ```bash
 npx skills add EmpirioLabs-AI/skills                                    # pick skills and agents
@@ -101,13 +101,13 @@ codex plugin add empiriolabs@empiriolabs-ai
 
 You can also open `/plugins` in Codex and install EmpirioLabs AI from the marketplace list. To use the skills without the plugin, copy the folders in `skills/` into `~/.agents/skills/`.
 
-### Cursor
+### Grok Build (formerly Cursor)
 
 ```bash
 npx skills add EmpirioLabs-AI/skills -a cursor
 ```
 
-The repository is also a Cursor plugin (`.cursor-plugin/plugin.json`), so a team marketplace can import it from GitHub.
+The repository is also a Grok Build plugin (`.cursor-plugin/plugin.json`), so a team marketplace can import it from GitHub.
 
 ### Any other Agent Skills client
 
@@ -141,7 +141,7 @@ Each script has `--help` and prints progress on stderr. The scripts that save a 
 
 ## Remote MCP server
 
-The same models, plus GPU Cloud, hosted agents, and batch jobs, are available as tools through the EmpirioLabs AI MCP server at `https://mcp.empiriolabs.ai/mcp`. Setup for Claude, ChatGPT, Cursor, and other clients: https://docs.empiriolabs.ai/mcp.
+The same models, plus GPU Cloud, hosted agents, and batch jobs, are available as tools through the EmpirioLabs AI MCP server at `https://mcp.empiriolabs.ai/mcp`. Setup for Claude, ChatGPT, Grok Build, and other clients: https://docs.empiriolabs.ai/mcp.
 
 ## Development
 
